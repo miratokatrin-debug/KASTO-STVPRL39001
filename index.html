@@ -108,6 +108,20 @@ header.app{position:sticky;top:0;z-index:20;padding:calc(14px + var(--sat)) 16px
 .acc-details{margin-top:13px;border-top:1px dashed var(--line);padding-top:8px;display:none}
 .acc-details.open{display:block;animation:rise .3s both}
 
+/* ===== ТРАФИК ===== */
+.trafik-card{border:1.5px solid rgba(255,77,94,.45);background:rgba(255,77,94,.06);
+  animation:trafikGlow 2.2s ease-in-out infinite}
+@keyframes trafikGlow{0%,100%{box-shadow:0 0 12px rgba(255,77,94,.15)}50%{box-shadow:0 0 34px rgba(255,77,94,.45)}}
+.trafik-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.trafik-title{font-size:15px;font-weight:800;letter-spacing:1.5px;color:#ff8a96;display:flex;align-items:center;gap:8px}
+.trafik-live{width:9px;height:9px;border-radius:50%;background:var(--red);animation:liveBlink .9s infinite}
+@keyframes liveBlink{50%{opacity:.15;box-shadow:0 0 12px var(--red)}}
+.trafik-counter{font-family:'Courier New',monospace;font-size:34px;font-weight:800;letter-spacing:2px;
+  color:var(--txt);margin:12px 0 4px;text-align:center;user-select:text}
+.trafik-counter small{font-size:13px;color:var(--dim);letter-spacing:1px}
+.trafik-rate{text-align:center;font-size:11.5px;color:var(--dim);margin-bottom:14px}
+.trafik-rate.boost{color:var(--acc);font-weight:700;animation:blink 1s infinite}
+
 .tabbar{position:fixed;bottom:calc(14px + var(--sab));left:10px;right:10px;z-index:30;display:flex;gap:6px;
   padding:8px;border-radius:20px;background:rgba(13,19,26,.94);border:1px solid var(--line);
   box-shadow:0 10px 40px rgba(0,0,0,.55)}
@@ -238,6 +252,23 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
   margin-bottom:8px;font-family:'Courier New',monospace;font-size:12px;animation:rise .4s both;word-break:break-all}
 .act-row b{color:var(--dim);font-weight:600;font-family:inherit}
 
+/* фиксация трафика */
+#fixModal{z-index:97}
+.fix-code{margin:12px auto 8px;padding:20px 14px;border-radius:15px;background:rgba(51,214,255,.07);border:1.5px solid var(--acc2);
+  font-family:'Courier New',monospace;font-size:26px;font-weight:800;letter-spacing:4px;color:var(--acc2);text-align:center;
+  word-break:break-all;user-select:text;-webkit-user-select:text;animation:pop .5s .1s cubic-bezier(.2,1.6,.4,1) both;
+  box-shadow:0 0 40px rgba(51,214,255,.25)}
+.fix-sum{width:100%;max-width:340px;margin:8px auto 18px;text-align:left}
+.fix-sum .kv span{font-family:'Courier New',monospace}
+
+/* памятка */
+.memo-step{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;animation:rise .45s both;animation-delay:var(--d,0s)}
+.memo-num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#03130b;font-weight:800;align-items:center;justify-content:center;font-size:13px;margin-right:8px;vertical-align:middle}
+.memo-title{font-size:13.5px;font-weight:800;display:inline;vertical-align:middle}
+.memo-body{margin-top:10px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.memo-body div{padding:4px 0 4px 14px;border-left:2px solid rgba(37,232,142,.3)}
+
 .sup-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;
   border-bottom:1px solid rgba(255,255,255,.05)}
 .sup-row:last-child{border:0}
@@ -290,6 +321,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
       <div class="app-title">KASTO <span>CORE</span></div>
       <div style="display:flex;gap:6px;align-items:center">
         <div class="chip pkg-chip" id="pkgChip">📦 0</div>
+        <button class="chip" id="memoBtn">📋 памятка</button>
         <button class="chip" id="exitBtn">выйти</button>
       </div>
     </div>
@@ -311,6 +343,17 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
         <div class="kv"><b>Centraler</b><span>ERMADI · рейтинг <span class="rating">4.4</span></span></div>
         <div class="kv"><b>Diller</b><span>TIMYR SIKLOER · рейтинг <span class="rating">3.9</span></span></div>
       </div>
+    </div>
+
+    <!-- ТРАФИК ПОДАШЕ -->
+    <div class="card trafik-card" style="--d:.08s">
+      <div class="trafik-head">
+        <div class="trafik-title"><span class="trafik-live"></span>TRAFIK PODASHE</div>
+        <div style="font-size:11px;color:var(--red);font-weight:700">ФИКСАЦИЯ АКТИВНА</div>
+      </div>
+      <div class="trafik-counter"><span id="trafikVal">0.00</span> <small>NFS</small></div>
+      <div class="trafik-rate" id="trafikRate">интенсивность: 1.0 NFS/мин</div>
+      <button class="btn btn-red" id="fixBtn">⚡ FIKSATION</button>
     </div>
 
     <section class="tab-page on" id="tab-prim">
@@ -492,14 +535,75 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
     <div id="uDone" class="hidden">
       <div class="big-check">✓</div>
       <div class="u-title" style="margin-top:20px;color:var(--acc)">Выгрузка завершена</div>
-      <div class="u-text" id="uDoneSub">Акты о проведённых операциях:</div>
+      <div class="u-text">Единый номер акта о проведённой операции:</div>
+      <div class="act-code" id="actCode"></div>
       <div class="act-list" id="actList"></div>
-      <div class="act-warn">⚠ СКОПИРУЙТЕ И СОХРАНИТЕ КОДЫ —<br>ПОСЛЕ ЗАКРЫТИЯ ОНИ БОЛЬШЕ НЕ ПОЯВЯТСЯ</div>
+      <div class="act-warn">⚠ СКОПИРУЙТЕ И СОХРАНИТЕ КОД —<br>ПОСЛЕ ЗАКРЫТИЯ ОН БОЛЬШЕ НЕ ПОЯВИТСЯ</div>
       <div style="display:flex;gap:8px;flex-direction:column;width:100%;max-width:320px">
-        <button class="btn btn-acc" id="copyAct">📋 СКОПИРОВАТЬ ВСЕ КОДЫ</button>
+        <button class="btn btn-acc" id="copyAct">📋 СКОПИРОВАТЬ КОД</button>
         <button class="btn btn-ghost" id="closeAct">Я СОХРАНИЛ — ЗАКРЫТЬ</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ФИКСАЦИЯ ТРАФИКА -->
+<div class="modal" id="fixModal">
+  <div class="u-body">
+    <div class="big-check" style="border-color:var(--acc2);background:rgba(51,214,255,.1);color:var(--acc2);box-shadow:0 0 60px rgba(51,214,255,.3)">⚡</div>
+    <div class="u-title" style="margin-top:20px;color:var(--acc2)">Трафик зафиксирован</div>
+    <div class="u-text">DROPS CODE операции фиксации:</div>
+    <div class="fix-code" id="fixCode"></div>
+    <div class="fix-sum" id="fixSum"></div>
+    <div class="act-warn" style="color:var(--acc2)">⚠ СОХРАНИТЕ DROPS CODE — ПОСЛЕ ЗАКРЫТИЯ ОН БОЛЬШЕ НЕ ПОЯВИТСЯ</div>
+    <div style="display:flex;gap:8px;flex-direction:column;width:100%;max-width:320px">
+      <button class="btn btn-acc" id="copyFix">📋 СКОПИРОВАТЬ DROPS CODE</button>
+      <button class="btn btn-ghost" id="closeFix">НАЧАТЬ НОВЫЙ ОТСЧЁТ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ПАМЯТКА -->
+<div class="modal" id="memoModal">
+  <div class="modal-head">
+    <h3>IZO DEL — Памятка</h3>
+    <button class="x-btn" id="memoClose">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="sec-desc">Первый этап обработки — три шага от заявки до закрытия смены.</div>
+
+    <div class="memo-step" style="--d:.05s">
+      <span class="memo-num">1</span><span class="memo-title">Заявка на выгрузку заказа · канал TOPMID/RABSTET</span>
+      <div class="memo-body">
+        <div>Авторизация — по номеру SIM или брелосу.</div>
+        <div>Выберите из списка сервис ВЫГРУЗКА — поставка в очередь.</div>
+        <div>После подключения к специалисту создаётся заявка, и вы получаете заказы уже в системе выгрузки.</div>
+        <div>Замена системы выгрузки или иные проблемы — к закреплённому за вами менеджеру. Общий сервис поддержки и помощи там же.</div>
+      </div>
+    </div>
+
+    <div class="memo-step" style="--d:.15s">
+      <span class="memo-num">2</span><span class="memo-title">Получение заказ-файлов</span>
+      <div class="memo-body">
+        <div>Откройте сервис — там выводятся выгруженные файлы.</div>
+        <div>Проводите вырезку, подготовку, адаптацию.</div>
+        <div>Выгружайте через ваш сервис выгрузки — как правило, приложение TOPMID RTB в глобальной системе KASTO, по EBO-системе вывода и реализации.</div>
+        <div>Формируйте пакеты и выгружайте их.</div>
+      </div>
+    </div>
+
+    <div class="memo-step" style="--d:.25s">
+      <span class="memo-num">3</span><span class="memo-title">Закрытие смены</span>
+      <div class="memo-body">
+        <div>После выгрузки получаете спец-номер акта.</div>
+        <div>В канале ищите сервис АДМИНИСТРАЦИЯ — идёте туда.</div>
+        <div>Пройдите процедуру через очередь, дайте акт из приложения — закрываете смену.</div>
+        <div>В канале будет ваша статистика и все личные данные в полном формате.</div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-acc" id="memoOk">ПОНЯТНО</button>
   </div>
 </div>
 
@@ -517,7 +621,7 @@ window.addEventListener('unhandledrejection',function(e){
 });
 
 function $(id){ return document.getElementById(id); }
-var CODE='391200', LS='kasto_v5', AUTH='kasto_auth_v5';
+var CODE='391200', LS='kasto_v6', AUTH='kasto_auth_v6';
 var images=[], packages=[], storageWarned=false, currentPkgId=null, confirmResolve=null;
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function esc(s){ return (s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -527,7 +631,6 @@ function toast(msg,type){
   var t=$('toast'); t.textContent=msg; t.className='show '+(type||'');
   clearTimeout(toastT); toastT=setTimeout(function(){ t.className=''; },2600);
 }
-/* блокировка прокрутки страницы, пока открыт редактор/модалка — палец больше не «тащит» сайт */
 function lockScroll(on){ document.body.classList.toggle('locked',!!on); }
 
 /* ---------- ХРАНИЛИЩЕ ---------- */
@@ -543,6 +646,58 @@ function load(){
     if(d&&d.images){ images=d.images; packages=d.packages||[]; }
   }catch(e){}
 }
+
+/* ---------- ТРАФИК ПОДАШЕ ---------- */
+var trafik={ total:0, last:0, running:false, boost:0, sessionStart:0 };
+function trafikStart(){
+  if(trafik.running) return;
+  trafik.running=true;
+  trafik.last=performance.now();
+  if(!trafik.sessionStart) trafik.sessionStart=Date.now();
+  requestAnimationFrame(trafikTick);
+}
+function trafikTick(now){
+  if(!trafik.running) return;
+  var dt=Math.min(0.5,(now-trafik.last)/1000); trafik.last=now;
+  trafik.total+=(1/60+trafik.boost)*dt;
+  $('trafikVal').textContent=trafik.total.toFixed(2);
+  var r=$('trafikRate');
+  if(trafik.boost>0){
+    r.textContent='интенсивность: '+Math.round(trafik.boost*60)+' NFS/мин — идёт выгрузка';
+    r.classList.add('boost');
+  }else{
+    r.textContent='интенсивность: 1.0 NFS/мин';
+    r.classList.remove('boost');
+  }
+  requestAnimationFrame(trafikTick);
+}
+$('fixBtn').addEventListener('click',function(){
+  ask('Зафиксировать трафик?','Счётчик остановится, будет сформирован DROPS CODE и итог сессии. Отсчёт начнётся заново.','w').then(function(ok){
+    if(!ok) return;
+    trafik.running=false;
+    var duration=Math.round((Date.now()-trafik.sessionStart)/1000);
+    var mins=Math.floor(duration/60), secs=duration%60;
+    var code='';
+    for(var i=0;i<10;i++) code+=Math.floor(Math.random()*10);
+    $('fixCode').textContent=code;
+    $('fixSum').innerHTML=
+      '<div class="kv"><b>Зафиксировано</b><span>'+trafik.total.toFixed(2)+' NFS</span></div>'+
+      '<div class="kv"><b>Время сессии</b><span>'+(mins>0?mins+' мин ':'')+secs+' с</span></div>'+
+      '<div class="kv"><b>Дата фиксации</b><span>'+new Date().toLocaleString('ru-RU')+'</span></div>';
+    trafik.total=0; trafik.sessionStart=0;
+    $('trafikVal').textContent='0.00';
+    lockScroll(true);
+    $('fixModal').classList.add('on');
+    buzz([50,60,50]);
+  });
+});
+$('copyFix').addEventListener('click',function(){
+  copyText($('fixCode').textContent); buzz(30); toast('DROPS CODE скопирован','ok');
+});
+$('closeFix').addEventListener('click',function(){
+  $('fixModal').classList.remove('on'); lockScroll(false);
+  trafikStart(); toast('Новый отсчёт трафика запущен','ok');
+});
 
 /* ---------- ВХОД ---------- */
 var loggingIn=false;
@@ -575,13 +730,18 @@ function startLoader(fast){
     $('loadBar').style.width=p+'%'; $('loadPct').textContent=Math.floor(p)+'%';
     for(var i=stages.length-1;i>=0;i--){ if(p>=stages[i][0]){ $('loadStage').textContent=stages[i][1]; break; } }
     if(p<100) requestAnimationFrame(tick);
-    else setTimeout(function(){ L.style.display='none'; $('app').classList.remove('hidden'); buzz(30); },500);
+    else setTimeout(function(){ L.style.display='none'; $('app').classList.remove('hidden'); buzz(30); trafikStart(); },500);
   })();
 }
 $('exitBtn').addEventListener('click',function(){
   try{ localStorage.removeItem(AUTH); }catch(e){}
   location.reload();
 });
+
+/* ---------- ПАМЯТКА ---------- */
+$('memoBtn').addEventListener('click',function(){ lockScroll(true); $('memoModal').classList.add('on'); });
+$('memoClose').addEventListener('click',function(){ $('memoModal').classList.remove('on'); lockScroll(false); });
+$('memoOk').addEventListener('click',function(){ $('memoModal').classList.remove('on'); lockScroll(false); buzz(20); });
 
 /* ---------- ВКЛАДКИ ---------- */
 document.querySelectorAll('.tabbar button').forEach(function(b){
@@ -602,9 +762,8 @@ $('moreBtn').addEventListener('click',function(){
 function updatePkgChip(){
   var chip=$('pkgChip'), n=packages.length;
   chip.textContent='📦 '+n;
-  if(n>0){
-    chip.classList.remove('hot'); void chip.offsetWidth; chip.classList.add('hot');
-  } else chip.classList.remove('hot');
+  if(n>0){ chip.classList.remove('hot'); void chip.offsetWidth; chip.classList.add('hot'); }
+  else chip.classList.remove('hot');
 }
 
 /* ---------- ЗАПУСК И ЗАГРУЗКА ---------- */
@@ -746,7 +905,6 @@ $('zIn').addEventListener('click',function(){ zoomAt(1.4); });
 $('zOut').addEventListener('click',function(){ zoomAt(1/1.4); });
 $('zFit').addEventListener('click',fitView);
 
-/* жесты */
 var ptrs=new Map(), tapStart=null, stroking=false, lastPt=null;
 vp.addEventListener('pointerdown',function(e){
   if(e.target.closest('#cropBox')) return;
@@ -1093,7 +1251,7 @@ function renderPackages(){
   });
 }
 
-/* ---------- ВЫГРУЗКА ВСЕХ ПАКЕТОВ: СПИСОК → ПОДТВЕРЖДЕНИЯ → АКТЫ ---------- */
+/* ---------- ВЫГРУЗКА ВСЕХ ПАКЕТОВ ---------- */
 $('unloadAllBtn').addEventListener('click',function(){
   if(!packages.length){ toast('Нет пакетов','err'); return; }
   var list=$('allList'); list.innerHTML='';
@@ -1143,11 +1301,21 @@ $('cNo').addEventListener('click',function(){
   var r=confirmResolve; confirmResolve=null; if(r) r(false);
 });
 
-/* ---------- ВЫГРУЗКА ---------- */
+/* ---------- ВЫГРУЗКА: единый акт ---------- */
 function genActCode(){
   var ch='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
   function g(n){ var s=''; for(var i=0;i<n;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
   return 'KST-'+g(4)+'-'+g(4)+'-'+g(4);
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){},function(){ fallbackCopy(t); });
+  } else fallbackCopy(t);
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
 }
 async function unloadPackage(p){ await runUnload([p],false); }
 
@@ -1157,8 +1325,13 @@ async function runUnload(list,isAll){
   $('unloadModal').classList.add('on');
   $('uProgress').classList.remove('hidden'); $('uDone').classList.add('hidden');
   $('uProgress').querySelector('.u-title').textContent = isAll?'Выгрузка всех пакетов...':'Выгрузка пакета...';
-  var stages=['Подготовка IZO-файлов','Компрессия пакетных данных','Передача в глобальную базу KASTO','Фиксация актов операций'];
-  var t0=performance.now(), DUR=3200, si=-1;
+  var filesTotal=list.reduce(function(s,p){return s+p.items.length;},0);
+  var stages=['Подготовка IZO-файлов','Компрессия пакетных данных','Передача в глобальную базу KASTO','Фиксация единого акта операции'];
+  /* дольше и ощутимее: база 5с + 0.4с на файл */
+  var DUR=5000+filesTotal*400;
+  var t0=performance.now(), si=-1;
+  /* трафик ускоряется во время выгрузки */
+  trafik.boost=12+Math.min(28,list.length*2+filesTotal*0.3);
   await new Promise(function(res){
     (function tick(){
       var pr=Math.min(100,(performance.now()-t0)/DUR*100);
@@ -1168,32 +1341,23 @@ async function runUnload(list,isAll){
       if(pr<100) requestAnimationFrame(tick); else res();
     })();
   });
-  /* генерируем акт на каждый пакет */
+  trafik.boost=0;
+  $('uProgress').classList.add('hidden'); $('uDone').classList.remove('hidden');
+  var single=genActCode();
+  $('actCode').textContent=single;
   var al=$('actList'); al.innerHTML='';
   list.forEach(function(p,i){
     var row=document.createElement('div'); row.className='act-row'; row.style.animationDelay=(i*0.08)+'s';
-    row.innerHTML='<b>'+esc(p.name)+'</b><span>'+genActCode()+'</span>';
+    row.innerHTML='<b>'+esc(p.name)+'</b><span>'+p.items.length+' файл(ов)</span>';
     al.appendChild(row);
   });
-  $('uDoneSub').textContent = list.length>1 ? 'Акты о проведённых операциях ('+list.length+'):' : 'Номер акта о проведённой операции:';
-  $('uProgress').classList.add('hidden'); $('uDone').classList.remove('hidden');
   buzz([60,80,60]);
-  /* помечаем выгруженные */
   list.forEach(function(p){ p._unloading=true; });
+  $('actCode').dataset.single=single;
 }
 $('copyAct').addEventListener('click',function(){
-  var rows=Array.prototype.slice.call(document.querySelectorAll('#actList .act-row'));
-  var text=rows.map(function(r){ return r.querySelector('b').textContent+' — '+r.querySelector('span').textContent; }).join('\n');
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){ toast('Коды скопированы','ok'); },function(){ fallbackCopy(text); });
-  } else fallbackCopy(text);
-  buzz(30);
+  copyText($('actCode').textContent); buzz(30); toast('Код скопирован','ok');
 });
-function fallbackCopy(text){
-  var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
-  ta.select(); try{ document.execCommand('copy'); }catch(e){}
-  ta.remove(); toast('Коды скопированы','ok');
-}
 $('closeAct').addEventListener('click',function(){
   var done=packages.filter(function(x){return x._unloading;});
   if(done.length){
@@ -1207,7 +1371,7 @@ $('closeAct').addEventListener('click',function(){
   buzz(20); toast('Выгрузка завершена, файлы удалены','ok');
 });
 
-/* ---------- ТЕХПОДДЕРЖКА: копирование, не звонок ---------- */
+/* ---------- ТЕХПОДДЕРЖКА ---------- */
 var SUPPORT=[
   ['ROCO SIM','38819938'],
   ['ADMI SIM','48590029'],
@@ -1217,14 +1381,9 @@ var SUPPORT=[
   ['SAYSEN SIM','59200129'],
   ['ROCO SIM','5899924']
 ];
-function copyText(t){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(function(){},function(){ fallbackCopy(t); });
-  } else fallbackCopy(t);
-}
 function renderSupport(){
   var list=$('supList'); list.innerHTML='';
-  SUPPORT.forEach(function(s,i){
+  SUPPORT.forEach(function(s){
     var d=document.createElement('div'); d.className='sup-row';
     d.innerHTML='<div><div class="sup-name">'+esc(s[0])+'</div><div class="sup-copy">нажмите — номер скопируется</div></div>'+
       '<button class="sup-num" type="button" data-num="'+s[1]+'">'+s[1]+'</button>';
