@@ -15,6 +15,7 @@
 html,body{height:100%}
 body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--txt);
   background:var(--bg);overflow-x:hidden}
+body.locked{overflow:hidden}
 .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
 .aurora i:nth-child(1){width:420px;height:420px;background:#0e5e46;top:-140px;left:-120px;animation:drift 22s ease-in-out infinite alternate}
@@ -33,7 +34,6 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;touch-
 .btn-sm{padding:10px 13px;border-radius:11px;font-size:12px;width:auto}
 .mt{margin-top:14px}
 
-/* баннер ошибок */
 #errBanner{position:fixed;top:0;left:0;right:0;z-index:200;display:none;padding:10px 14px;
   background:rgba(255,77,94,.92);color:#fff;font-size:12px;word-break:break-all}
 
@@ -72,15 +72,18 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;touch-
 #loadPct{margin-top:10px;font-size:12px;color:var(--dim)}
 
 /* ===== КАРКАС ===== */
-#app{position:relative;z-index:1;padding-bottom:calc(86px + var(--sab))}
+#app{position:relative;z-index:1;padding-bottom:calc(108px + var(--sab))}
 header.app{position:sticky;top:0;z-index:20;padding:calc(14px + var(--sat)) 16px 12px;
   background:rgba(7,10,14,.85);border-bottom:1px solid var(--line)}
-.app-top{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;gap:8px}
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:560px;margin:0 auto}
 .app-title{font-weight:800;letter-spacing:4px;font-size:19px}
 .app-title span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .chip{font-size:11px;font-weight:700;color:var(--acc);border:1px solid rgba(37,232,142,.35);padding:6px 12px;border-radius:20px;
   background:rgba(37,232,142,.08)}
 #exitBtn{background:none}
+.pkg-chip{color:var(--warn);border-color:rgba(255,212,77,.4);background:rgba(255,212,77,.08);white-space:nowrap}
+.pkg-chip.hot{animation:chipBlink 1s steps(2) infinite}
+@keyframes chipBlink{50%{opacity:.35;box-shadow:0 0 18px rgba(255,212,77,.5)}}
 .wrap{padding:16px 14px 20px;max-width:560px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin-bottom:14px;
   animation:rise .55s cubic-bezier(.2,1,.3,1) both;animation-delay:var(--d,0s)}
@@ -105,9 +108,10 @@ header.app{position:sticky;top:0;z-index:20;padding:calc(14px + var(--sat)) 16px
 .acc-details{margin-top:13px;border-top:1px dashed var(--line);padding-top:8px;display:none}
 .acc-details.open{display:block;animation:rise .3s both}
 
-.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;gap:5px;
-  padding:10px 10px calc(10px + var(--sab));background:rgba(7,10,14,.92);border-top:1px solid var(--line)}
-.tabbar button{flex:1;padding:13px 4px;border-radius:13px;font-size:10.5px;font-weight:800;letter-spacing:.5px;color:var(--dim);
+.tabbar{position:fixed;bottom:calc(14px + var(--sab));left:10px;right:10px;z-index:30;display:flex;gap:6px;
+  padding:8px;border-radius:20px;background:rgba(13,19,26,.94);border:1px solid var(--line);
+  box-shadow:0 10px 40px rgba(0,0,0,.55)}
+.tabbar button{flex:1;padding:13px 4px;border-radius:14px;font-size:10.5px;font-weight:800;letter-spacing:.5px;color:var(--dim);
   background:rgba(255,255,255,.04);transition:.25s;white-space:nowrap}
 .tabbar button.on{color:#03130b;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 22px rgba(37,232,142,.3)}
 .tab-page{display:none}
@@ -159,7 +163,7 @@ header.app{position:sticky;top:0;z-index:20;padding:calc(14px + var(--sat)) 16px
 .modal-head h3{font-size:14px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .x-btn{font-size:18px;width:38px;height:38px;border-radius:12px;background:var(--card2);flex-shrink:0}
 .x-btn:active{transform:scale(.9)}
-.modal-body{flex:1;overflow-y:auto;padding:16px 14px;-webkit-overflow-scrolling:touch}
+.modal-body{flex:1;overflow-y:auto;padding:16px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .modal-foot{padding:12px 14px calc(12px + var(--sab));border-top:1px solid var(--line);display:flex;gap:8px}
 textarea,input[type=text]{width:100%;padding:13px;border-radius:13px;background:rgba(0,0,0,.4);border:1.5px solid var(--line);
   color:var(--txt);font:inherit;font-size:13px;outline:none;transition:.25s}
@@ -167,7 +171,7 @@ textarea:focus,input:focus{border-color:var(--acc)}
 label.lbl{font-size:11px;color:var(--dim);display:block;margin-bottom:7px;letter-spacing:.4px}
 input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 
-#editorViewport{position:relative;flex:1;overflow:hidden;touch-action:none;
+#editorViewport{position:relative;flex:1;overflow:hidden;touch-action:none;overscroll-behavior:contain;
   background:radial-gradient(500px 300px at 50% 40%,#101820 0%,#05080b 75%)}
 #editCanvas{position:absolute;left:0;top:0;transform-origin:0 0;
   background:conic-gradient(#2b333c 25%,#1c232b 0 50%,#2b333c 0 75%,#1c232b 0);background-size:22px 22px;
@@ -192,8 +196,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 .panel-row{display:flex;gap:8px;margin-top:12px}
 .panel-row .btn{padding:13px}
 
-.pick-row{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;
-  transition:.2s}
+.pick-row{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:.2s}
 .pick-row.sel{border-color:rgba(37,232,142,.55);background:rgba(37,232,142,.05)}
 .pick-row img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;
   background:conic-gradient(#2b333c 25%,#1c232b 0 50%,#2b333c 0 75%,#1c232b 0);background-size:14px 14px}
@@ -219,27 +222,33 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 #confirmModal .btn{margin-bottom:10px}
 
 #unloadModal{z-index:95}
-.u-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.u-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow-y:auto}
 .u-title{font-size:16px;font-weight:800;margin-bottom:12px}
 .u-text{font-size:13px;color:var(--dim);margin-bottom:26px;line-height:1.65}
 .big-check{width:92px;height:92px;border-radius:50%;background:rgba(37,232,142,.1);border:2.5px solid var(--acc);
   display:flex;align-items:center;justify-content:center;font-size:46px;color:var(--acc);
-  animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
+  animation:pop .55s cubic-bezier(.2,1.6,.4,1) both;flex-shrink:0}
 .act-code{margin:10px auto 6px;padding:18px 14px;border-radius:15px;background:rgba(255,77,94,.08);border:1.5px solid var(--red);
   font-family:'Courier New',monospace;font-size:21px;font-weight:800;letter-spacing:3px;color:var(--red);text-align:center;
   word-break:break-all;user-select:text;-webkit-user-select:text;animation:pop .5s .1s cubic-bezier(.2,1.6,.4,1) both}
 .act-warn{color:var(--red);font-size:11.5px;font-weight:800;letter-spacing:.6px;margin-bottom:20px;animation:blink 1.4s infinite;line-height:1.6}
 #bar.u-green>i{background:linear-gradient(90deg,#1fd883,#a4ff6a)}
+.act-list{width:100%;max-width:340px;margin:6px auto 14px;text-align:left}
+.act-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;
+  margin-bottom:8px;font-family:'Courier New',monospace;font-size:12px;animation:rise .4s both;word-break:break-all}
+.act-row b{color:var(--dim);font-weight:600;font-family:inherit}
 
 .sup-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;
   border-bottom:1px solid rgba(255,255,255,.05)}
 .sup-row:last-child{border:0}
 .sup-name{font-size:13px;font-weight:700}
 .sup-num{font-family:'Courier New',monospace;font-size:15px;font-weight:800;letter-spacing:1px;color:var(--acc2);
-  text-decoration:none;padding:9px 14px;border-radius:11px;background:rgba(51,214,255,.08);border:1px solid rgba(51,214,255,.3)}
+  text-decoration:none;padding:9px 14px;border-radius:11px;background:rgba(51,214,255,.08);border:1px solid rgba(51,214,255,.3);
+  user-select:text;-webkit-user-select:text;transition:transform .15s}
 .sup-num:active{transform:scale(.94)}
+.sup-copy{font-size:10.5px;color:var(--dim);margin-top:4px}
 
-#toast{position:fixed;left:50%;bottom:calc(100px + var(--sab));transform:translateX(-50%) translateY(20px);z-index:120;
+#toast{position:fixed;left:50%;bottom:calc(130px + var(--sab));transform:translateX(-50%) translateY(20px);z-index:120;
   background:rgba(18,26,34,.97);border:1px solid var(--line);padding:13px 20px;border-radius:13px;font-size:13px;
   opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,1,.3,1);max-width:86vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -279,7 +288,10 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
   <header class="app">
     <div class="app-top">
       <div class="app-title">KASTO <span>CORE</span></div>
-      <button class="chip" id="exitBtn">RABSET YRI · выйти</button>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div class="chip pkg-chip" id="pkgChip">📦 0</div>
+        <button class="chip" id="exitBtn">выйти</button>
+      </div>
     </div>
   </header>
 
@@ -346,6 +358,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
           <div class="sec-title">Заказ-пакеты</div>
           <div class="sec-desc">Соберите изображения в пакет, добавьте подписи к каждому файлу и выгрузите пакет по акту.</div>
           <button class="btn btn-acc" id="newPkgBtn">+ СОЗДАТЬ ЗАКАЗ-ПАКЕТ</button>
+          <button class="btn btn-red mt hidden" id="unloadAllBtn">⇪ ВЫГРУЗИТЬ ВСЕ ПАКЕТЫ</button>
           <div id="pkgList" style="margin-top:14px"></div>
         </div>
       </div>
@@ -354,7 +367,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
     <section class="tab-page" id="tab-sup">
       <div class="card" style="--d:.1s">
         <div class="sec-title">ПОДДЕРЖКА РАЗНОСТОРОННЕГО ОКАЗАНИЯ ПОМОЩИ</div>
-        <div class="sec-desc">Номера и операторы для связи. Нажмите на номер — откроется набор.</div>
+        <div class="sec-desc">Номера и операторы для связи. Нажмите на номер — скопируется. Чтобы позвонить, вставьте номер в звонилку.</div>
         <div id="supList"></div>
       </div>
     </section>
@@ -439,6 +452,20 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
   </div>
 </div>
 
+<!-- СПИСОК ПЕРЕД ВЫГРУЗКОЙ ВСЕГО -->
+<div class="modal" id="allListModal">
+  <div class="modal-head">
+    <h3>Список пакетов к выгрузке</h3>
+    <button class="x-btn" id="allClose">✕</button>
+  </div>
+  <div class="modal-body">
+    <div id="allList"></div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-red" id="allGo">⇪ ВЫГРУЗИТЬ ВСЁ</button>
+  </div>
+</div>
+
 <!-- ПОДТВЕРЖДЕНИЕ -->
 <div class="modal" id="confirmModal">
   <div class="c-body">
@@ -457,19 +484,19 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 <div class="modal" id="unloadModal">
   <div class="u-body">
     <div id="uProgress">
-      <div class="u-title">Выгрузка пакета...</div>
+      <div class="u-title">Выгрузка...</div>
       <div class="u-text" id="uStage">Подготовка IZO-файлов</div>
       <div class="bar u-green" id="bar"><i id="uBar"></i></div>
       <div id="uPct" style="margin-top:10px;font-size:12px;color:var(--dim)">0%</div>
     </div>
     <div id="uDone" class="hidden">
       <div class="big-check">✓</div>
-      <div class="u-title" style="margin-top:20px;color:var(--acc)">Пакет успешно выгружен</div>
-      <div class="u-text">Номер акта о проведённой операции:</div>
-      <div class="act-code" id="actCode"></div>
-      <div class="act-warn">⚠ СКОПИРУЙТЕ И СОХРАНИТЕ ЭТОТ КОД —<br>ПОСЛЕ ЗАКРЫТИЯ ОН БОЛЬШЕ НЕ ПОЯВИТСЯ</div>
+      <div class="u-title" style="margin-top:20px;color:var(--acc)">Выгрузка завершена</div>
+      <div class="u-text" id="uDoneSub">Акты о проведённых операциях:</div>
+      <div class="act-list" id="actList"></div>
+      <div class="act-warn">⚠ СКОПИРУЙТЕ И СОХРАНИТЕ КОДЫ —<br>ПОСЛЕ ЗАКРЫТИЯ ОНИ БОЛЬШЕ НЕ ПОЯВЯТСЯ</div>
       <div style="display:flex;gap:8px;flex-direction:column;width:100%;max-width:320px">
-        <button class="btn btn-acc" id="copyAct">📋 СКОПИРОВАТЬ КОД</button>
+        <button class="btn btn-acc" id="copyAct">📋 СКОПИРОВАТЬ ВСЕ КОДЫ</button>
         <button class="btn btn-ghost" id="closeAct">Я СОХРАНИЛ — ЗАКРЫТЬ</button>
       </div>
     </div>
@@ -480,7 +507,6 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 
 <script>
 'use strict';
-/* видимый баннер ошибок — чтобы сбой никогда не был молчаливым */
 window.addEventListener('error',function(e){
   var b=document.getElementById('errBanner');
   if(b){ b.style.display='block'; b.textContent='Ошибка: '+(e.message||'unknown'); }
@@ -491,7 +517,7 @@ window.addEventListener('unhandledrejection',function(e){
 });
 
 function $(id){ return document.getElementById(id); }
-var CODE='391200', LS='kasto_v4', AUTH='kasto_auth_v4';
+var CODE='391200', LS='kasto_v5', AUTH='kasto_auth_v5';
 var images=[], packages=[], storageWarned=false, currentPkgId=null, confirmResolve=null;
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function esc(s){ return (s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -501,6 +527,8 @@ function toast(msg,type){
   var t=$('toast'); t.textContent=msg; t.className='show '+(type||'');
   clearTimeout(toastT); toastT=setTimeout(function(){ t.className=''; },2600);
 }
+/* блокировка прокрутки страницы, пока открыт редактор/модалка — палец больше не «тащит» сайт */
+function lockScroll(on){ document.body.classList.toggle('locked',!!on); }
 
 /* ---------- ХРАНИЛИЩЕ ---------- */
 function save(){
@@ -570,6 +598,15 @@ $('moreBtn').addEventListener('click',function(){
   $('moreBtn').textContent=d.classList.contains('open')?'свернуть':'подробнее';
 });
 
+/* ---------- СЧЁТЧИК ПАКЕТОВ ---------- */
+function updatePkgChip(){
+  var chip=$('pkgChip'), n=packages.length;
+  chip.textContent='📦 '+n;
+  if(n>0){
+    chip.classList.remove('hot'); void chip.offsetWidth; chip.classList.add('hot');
+  } else chip.classList.remove('hot');
+}
+
 /* ---------- ЗАПУСК И ЗАГРУЗКА ---------- */
 $('launchBtn').addEventListener('click',function(){
   $('vigrStart').classList.add('hidden'); $('vigrWork').classList.remove('hidden');
@@ -629,7 +666,7 @@ function renderGallery(){
         else ask('Удалить изображение?','Файл будет удалён из галереи и из всех пакетов.','d').then(function(ok){
           if(ok){ images=images.filter(function(x){return x.id!==im.id;});
             packages.forEach(function(p){ p.items=p.items.filter(function(it){return it.imgId!==im.id;}); });
-            save(); renderGallery(); renderPackages(); toast('Изображение удалено','ok'); }
+            save(); renderGallery(); renderPackages(); updatePkgChip(); toast('Изображение удалено','ok'); }
         });
       } else openEditor(im.id);
     });
@@ -654,6 +691,7 @@ function openEditor(id){
   $('tolSlider').value=ed.tol; $('tolVal').textContent=ed.tol;
   $('brushSlider').value=ed.brush; $('brushVal').textContent=ed.brush;
   setTool('pan'); updateUndoBtn();
+  lockScroll(true);
   $('editorModal').classList.add('on');
   var img=new Image();
   img.onload=function(){
@@ -682,7 +720,6 @@ $('editUndo').addEventListener('click',function(){
   toast('Шаг отменён'); buzz(20);
 });
 
-/* вид */
 function fitView(){
   var W=vp.clientWidth,H=vp.clientHeight;
   ed.scale=Math.min(W/canvas.width,H/canvas.height)*0.96;
@@ -778,7 +815,6 @@ function moveCursor(e){
   brushCur.style.top=(e.clientY-r.top)+'px';
 }
 
-/* кисти: ластик стирает, «вернуть» возвращает пиксели из исходного состояния */
 function paintSeg(a,b){
   if(ed.tool==='erase'){
     ctx.save();
@@ -817,7 +853,6 @@ function paintSeg(a,b){
   }
 }
 
-/* инструменты */
 function setTool(t){
   ed.tool=t;
   document.querySelectorAll('.ebtn[data-tool]').forEach(function(b){ b.classList.toggle('on',b.dataset.tool===t); });
@@ -882,7 +917,6 @@ $('cropApply').addEventListener('click',function(){
   c.getContext('2d').drawImage(canvas,sx,sy,sw,sh,0,0,sw,sh);
   canvas.width=sw; canvas.height=sh;
   ctx.clearRect(0,0,sw,sh); ctx.drawImage(c,0,0);
-  /* выравниваем «оригинал» под новую геометрию — кисть возврата работает корректно */
   var oc=document.createElement('canvas'); oc.width=sw; oc.height=sh;
   oc.getContext('2d').drawImage(ed.orig,sx,sy,sw,sh,0,0,sw,sh);
   ed.orig=oc;
@@ -891,7 +925,6 @@ $('cropApply').addEventListener('click',function(){
 });
 $('cropCancel').addEventListener('click',function(){ setTool('pan'); });
 
-/* вырез фона */
 $('tolSlider').addEventListener('input',function(e){ ed.tol=+e.target.value; $('tolVal').textContent=ed.tol; });
 $('brushSlider').addEventListener('input',function(e){ ed.brush=+e.target.value; $('brushVal').textContent=ed.brush; });
 
@@ -958,7 +991,6 @@ $('cutAuto').addEventListener('click',function(){
   else toast('Фон по краям не найден — коснитесь фона вручную','err');
 });
 
-/* размер файла */
 $('sizeSlider').addEventListener('input',function(e){ $('sizeVal').textContent=e.target.value; });
 $('sizeSlider').addEventListener('change',function(e){
   var p=+e.target.value/100;
@@ -984,10 +1016,10 @@ $('editSave').addEventListener('click',function(){
   im.comment=$('editComment').value.trim();
   if(ed.changed) im.cut=true;
   save(); renderGallery(); renderPackages();
-  $('editorModal').classList.remove('on');
+  $('editorModal').classList.remove('on'); lockScroll(false);
   buzz(40); toast('Сохранено — правка видна во всех пакетах','ok');
 });
-$('editClose').addEventListener('click',function(){ $('editorModal').classList.remove('on'); });
+$('editClose').addEventListener('click',function(){ $('editorModal').classList.remove('on'); lockScroll(false); });
 
 /* ---------- ПАКЕТЫ ---------- */
 $('newPkgBtn').addEventListener('click',function(){ openPkgModal(null); });
@@ -1008,9 +1040,10 @@ function openPkgModal(pkg){
     row.querySelector('.chk').addEventListener('change',function(e){ row.classList.toggle('sel',e.target.checked); });
     list.appendChild(row);
   });
+  lockScroll(true);
   $('pkgModal').classList.add('on');
 }
-$('pkgClose').addEventListener('click',function(){ $('pkgModal').classList.remove('on'); });
+$('pkgClose').addEventListener('click',function(){ $('pkgModal').classList.remove('on'); lockScroll(false); });
 $('pkgSave').addEventListener('click',function(){
   var name=$('pkgNameInput').value.trim();
   if(!name){ toast('Введите название пакета','err'); return; }
@@ -1027,11 +1060,13 @@ $('pkgSave').addEventListener('click',function(){
     packages.push({id:uid(),name:name,items:items,date:new Date().toLocaleDateString('ru-RU')});
     toast('Пакет сформирован','ok');
   }
-  buzz(30); save(); renderPackages(); $('pkgModal').classList.remove('on');
+  buzz(30); save(); renderPackages(); updatePkgChip();
+  $('pkgModal').classList.remove('on'); lockScroll(false);
 });
 
 function renderPackages(){
   var list=$('pkgList'); list.innerHTML='';
+  $('unloadAllBtn').classList.toggle('hidden',packages.length===0);
   if(!packages.length){ list.innerHTML='<div class="empty">Пакетов пока нет.<br>Создайте первый заказ-пакет.</div>'; return; }
   packages.forEach(function(p,i){
     var d=document.createElement('div'); d.className='card'; d.style.setProperty('--d',(i*0.06)+'s');
@@ -1051,12 +1086,41 @@ function renderPackages(){
     d.querySelector('[data-a=unload]').addEventListener('click',function(){ unloadPackage(p); });
     d.querySelector('[data-a=del]').addEventListener('click',function(){
       ask('Удалить пакет?','Пакет «'+p.name+'» будет удалён. Изображения в галерее останутся.','d').then(function(ok){
-        if(ok){ packages=packages.filter(function(x){return x.id!==p.id;}); save(); renderPackages(); toast('Пакет удалён','ok'); }
+        if(ok){ packages=packages.filter(function(x){return x.id!==p.id;}); save(); renderPackages(); updatePkgChip(); toast('Пакет удалён','ok'); }
       });
     });
     list.appendChild(d);
   });
 }
+
+/* ---------- ВЫГРУЗКА ВСЕХ ПАКЕТОВ: СПИСОК → ПОДТВЕРЖДЕНИЯ → АКТЫ ---------- */
+$('unloadAllBtn').addEventListener('click',function(){
+  if(!packages.length){ toast('Нет пакетов','err'); return; }
+  var list=$('allList'); list.innerHTML='';
+  packages.forEach(function(p,i){
+    var row=document.createElement('div'); row.className='act-row'; row.style.animationDelay=(i*0.05)+'s';
+    row.innerHTML='<b>'+esc(p.name)+'</b><span>'+p.items.length+' файл(ов)</span>';
+    list.appendChild(row);
+  });
+  lockScroll(true);
+  $('allListModal').classList.add('on');
+});
+$('allClose').addEventListener('click',function(){ $('allListModal').classList.remove('on'); lockScroll(false); });
+$('allGo').addEventListener('click',async function(){
+  $('allListModal').classList.remove('on');
+  var steps=[
+    ['Выгрузить все пакеты ('+packages.length+')?','Будут выгружены все пакеты из списка выше. Вернуться можно без последствий.','q'],
+    ['Вы несёте полную ответственность','Вы несёте ответственность за содержимое всех выгружаемых пакетов. Подтверждаете?','w'],
+    ['Действие необратимо','После выгрузки все пакеты и их файлы будут удалены без возможности восстановления. Точно?','d']
+  ];
+  for(var i=0;i<3;i++){
+    var ok=await ask(steps[i][0],steps[i][1],steps[i][2]);
+    if(!ok){ markStep(0); lockScroll(false); return; }
+    markStep(i+1);
+  }
+  await runUnload(packages.slice(),true);
+  lockScroll(false);
+});
 
 /* ---------- ПОДТВЕРЖДЕНИЕ ---------- */
 function markStep(n){ ['st1','st2','st3'].forEach(function(s,i){ $(s).classList.toggle('done',i<n); }); }
@@ -1085,21 +1149,15 @@ function genActCode(){
   function g(n){ var s=''; for(var i=0;i<n;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
   return 'KST-'+g(4)+'-'+g(4)+'-'+g(4);
 }
-async function unloadPackage(p){
-  if(!p.items.length){ toast('Пакет пуст','err'); return; }
-  var steps=[
-    ['Вы уверены, что хотите выгрузить пакет «'+p.name+'»?','Проверьте состав пакета перед выгрузкой. Вернуться можно без последствий.','q'],
-    ['Вы несёте полную ответственность','Вы несёте ответственность за содержимое выгружаемого пакета. Подтверждаете выгрузку?','w'],
-    ['Действие необратимо','После выгрузки пакет и его файлы будут удалены без возможности восстановления. Точно выгружаем?','d']
-  ];
-  for(var i=0;i<3;i++){
-    var ok=await ask(steps[i][0],steps[i][1],steps[i][2]);
-    if(!ok){ markStep(0); return; }
-    markStep(i+1);
-  }
+async function unloadPackage(p){ await runUnload([p],false); }
+
+async function runUnload(list,isAll){
+  if(!list.length){ toast('Пакет пуст','err'); return; }
+  lockScroll(true);
   $('unloadModal').classList.add('on');
   $('uProgress').classList.remove('hidden'); $('uDone').classList.add('hidden');
-  var stages=['Подготовка IZO-файлов','Компрессия пакетных данных','Передача в глобальную базу KASTO','Фиксация акта операции'];
+  $('uProgress').querySelector('.u-title').textContent = isAll?'Выгрузка всех пакетов...':'Выгрузка пакета...';
+  var stages=['Подготовка IZO-файлов','Компрессия пакетных данных','Передача в глобальную базу KASTO','Фиксация актов операций'];
   var t0=performance.now(), DUR=3200, si=-1;
   await new Promise(function(res){
     (function tick(){
@@ -1110,37 +1168,46 @@ async function unloadPackage(p){
       if(pr<100) requestAnimationFrame(tick); else res();
     })();
   });
+  /* генерируем акт на каждый пакет */
+  var al=$('actList'); al.innerHTML='';
+  list.forEach(function(p,i){
+    var row=document.createElement('div'); row.className='act-row'; row.style.animationDelay=(i*0.08)+'s';
+    row.innerHTML='<b>'+esc(p.name)+'</b><span>'+genActCode()+'</span>';
+    al.appendChild(row);
+  });
+  $('uDoneSub').textContent = list.length>1 ? 'Акты о проведённых операциях ('+list.length+'):' : 'Номер акта о проведённой операции:';
   $('uProgress').classList.add('hidden'); $('uDone').classList.remove('hidden');
-  $('actCode').textContent=genActCode();
-  p._unloading=true;
   buzz([60,80,60]);
+  /* помечаем выгруженные */
+  list.forEach(function(p){ p._unloading=true; });
 }
 $('copyAct').addEventListener('click',function(){
-  var code=$('actCode').textContent;
+  var rows=Array.prototype.slice.call(document.querySelectorAll('#actList .act-row'));
+  var text=rows.map(function(r){ return r.querySelector('b').textContent+' — '+r.querySelector('span').textContent; }).join('\n');
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(code).then(function(){ toast('Код скопирован','ok'); },function(){ fallbackCopy(code); });
-  } else fallbackCopy(code);
+    navigator.clipboard.writeText(text).then(function(){ toast('Коды скопированы','ok'); },function(){ fallbackCopy(text); });
+  } else fallbackCopy(text);
   buzz(30);
 });
-function fallbackCopy(code){
-  var ta=document.createElement('textarea'); ta.value=code; document.body.appendChild(ta);
+function fallbackCopy(text){
+  var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
   ta.select(); try{ document.execCommand('copy'); }catch(e){}
-  ta.remove(); toast('Код скопирован','ok');
+  ta.remove(); toast('Коды скопированы','ok');
 }
 $('closeAct').addEventListener('click',function(){
-  var p=null;
-  for(var i=0;i<packages.length;i++){ if(packages[i]._unloading){ p=packages[i]; break; } }
-  if(p){
-    packages=packages.filter(function(x){return x.id!==p.id;});
-    var ids=p.items.map(function(it){return it.imgId;});
+  var done=packages.filter(function(x){return x._unloading;});
+  if(done.length){
+    packages=packages.filter(function(x){return !x._unloading;});
+    var ids=[];
+    done.forEach(function(p){ p.items.forEach(function(it){ ids.push(it.imgId); }); });
     images=images.filter(function(im){ return ids.indexOf(im.id)<0; });
-    save(); renderGallery(); renderPackages();
+    save(); renderGallery(); renderPackages(); updatePkgChip();
   }
-  $('unloadModal').classList.remove('on');
+  $('unloadModal').classList.remove('on'); lockScroll(false);
   buzz(20); toast('Выгрузка завершена, файлы удалены','ok');
 });
 
-/* ---------- ТЕХПОДДЕРЖКА ---------- */
+/* ---------- ТЕХПОДДЕРЖКА: копирование, не звонок ---------- */
 var SUPPORT=[
   ['ROCO SIM','38819938'],
   ['ADMI SIM','48590029'],
@@ -1150,12 +1217,20 @@ var SUPPORT=[
   ['SAYSEN SIM','59200129'],
   ['ROCO SIM','5899924']
 ];
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){},function(){ fallbackCopy(t); });
+  } else fallbackCopy(t);
+}
 function renderSupport(){
   var list=$('supList'); list.innerHTML='';
   SUPPORT.forEach(function(s,i){
     var d=document.createElement('div'); d.className='sup-row';
-    d.innerHTML='<div class="sup-name">'+esc(s[0])+'</div>'+
-      '<a class="sup-num" href="tel:'+s[1]+'">'+s[1]+'</a>';
+    d.innerHTML='<div><div class="sup-name">'+esc(s[0])+'</div><div class="sup-copy">нажмите — номер скопируется</div></div>'+
+      '<button class="sup-num" type="button" data-num="'+s[1]+'">'+s[1]+'</button>';
+    d.querySelector('.sup-num').addEventListener('click',function(){
+      copyText(s[1]); buzz(25); toast('Номер '+s[1]+' скопирован','ok');
+    });
     list.appendChild(d);
   });
 }
@@ -1163,7 +1238,7 @@ function renderSupport(){
 /* ---------- СТАРТ ---------- */
 (function init(){
   try{
-    load(); renderGallery(); renderPackages(); renderSupport();
+    load(); renderGallery(); renderPackages(); updatePkgChip(); renderSupport();
     var authed=false;
     try{ authed=localStorage.getItem(AUTH)==='1'; }catch(e){}
     if(authed) startLoader(true);
