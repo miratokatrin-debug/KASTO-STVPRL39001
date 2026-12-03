@@ -76,8 +76,11 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;touch-
 header.app{position:sticky;top:0;z-index:20;padding:calc(14px + var(--sat)) 16px 12px;
   background:rgba(7,10,14,.85);border-bottom:1px solid var(--line)}
 .app-top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:560px;margin:0 auto}
-.app-title{font-weight:800;letter-spacing:4px;font-size:19px}
+.app-title{font-weight:800;letter-spacing:4px;font-size:19px;display:flex;align-items:center;gap:10px}
 .app-title span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.red-dot{width:11px;height:11px;border-radius:50%;background:var(--red);flex-shrink:0;
+  animation:dotBlink .9s ease-in-out infinite;box-shadow:0 0 14px var(--red)}
+@keyframes dotBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.7)}}
 .chip{font-size:11px;font-weight:700;color:var(--acc);border:1px solid rgba(37,232,142,.35);padding:6px 12px;border-radius:20px;
   background:rgba(37,232,142,.08)}
 #exitBtn{background:none}
@@ -116,11 +119,22 @@ header.app{position:sticky;top:0;z-index:20;padding:calc(14px + var(--sat)) 16px
 .trafik-title{font-size:15px;font-weight:800;letter-spacing:1.5px;color:#ff8a96;display:flex;align-items:center;gap:8px}
 .trafik-live{width:9px;height:9px;border-radius:50%;background:var(--red);animation:liveBlink .9s infinite}
 @keyframes liveBlink{50%{opacity:.15;box-shadow:0 0 12px var(--red)}}
-.trafik-counter{font-family:'Courier New',monospace;font-size:34px;font-weight:800;letter-spacing:2px;
-  color:var(--txt);margin:12px 0 4px;text-align:center;user-select:text}
-.trafik-counter small{font-size:13px;color:var(--dim);letter-spacing:1px}
-.trafik-rate{text-align:center;font-size:11.5px;color:var(--dim);margin-bottom:14px}
-.trafik-rate.boost{color:var(--acc);font-weight:700;animation:blink 1s infinite}
+.trafik-counter{font-family:'Courier New',monospace;font-size:36px;font-weight:800;letter-spacing:2px;
+  color:var(--txt);margin:14px 0 6px;text-align:center;user-select:text;
+  text-shadow:0 0 24px rgba(255,77,94,.35)}
+.trafik-counter small{font-size:14px;color:var(--dim);letter-spacing:1px}
+.trafik-status{text-align:center;font-size:11.5px;color:var(--dim);margin-bottom:14px}
+.trafik-actions{display:flex;gap:8px}
+.trafik-actions .btn{flex:1}
+.trafik-history{margin-top:14px;border-top:1px dashed rgba(255,77,94,.3);padding-top:10px}
+.trafik-history h4{font-size:11px;color:var(--dim);letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.drop-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;
+  border:1px solid rgba(255,77,94,.25);border-radius:11px;margin-bottom:8px;
+  font-family:'Courier New',monospace;font-size:12px;animation:rise .4s both;
+  background:rgba(255,77,94,.04);cursor:pointer;transition:transform .15s;user-select:text;-webkit-user-select:text}
+.drop-item:active{transform:scale(.97)}
+.drop-item b{color:var(--red);font-weight:800;word-break:break-all}
+.drop-item span{color:var(--dim);flex-shrink:0}
 
 .tabbar{position:fixed;bottom:calc(14px + var(--sab));left:10px;right:10px;z-index:30;display:flex;gap:6px;
   padding:8px;border-radius:20px;background:rgba(13,19,26,.94);border:1px solid var(--line);
@@ -185,8 +199,10 @@ textarea:focus,input:focus{border-color:var(--acc)}
 label.lbl{font-size:11px;color:var(--dim);display:block;margin-bottom:7px;letter-spacing:.4px}
 input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 
+/* ===== РЕДАКТОР — на весь экран ===== */
+#editorModal{background:#000;z-index:75}
 #editorViewport{position:relative;flex:1;overflow:hidden;touch-action:none;overscroll-behavior:contain;
-  background:radial-gradient(500px 300px at 50% 40%,#101820 0%,#05080b 75%)}
+  background:radial-gradient(500px 300px at 50% 40%,#101820 0%,#000 75%)}
 #editCanvas{position:absolute;left:0;top:0;transform-origin:0 0;
   background:conic-gradient(#2b333c 25%,#1c232b 0 50%,#2b333c 0 75%,#1c232b 0);background-size:22px 22px;
   box-shadow:0 12px 50px rgba(0,0,0,.6)}
@@ -205,10 +221,15 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 .ebtn:active{transform:scale(.94)}
 .ebtn.on{background:rgba(51,214,255,.14);border-color:var(--acc2);color:var(--acc2)}
 .ebtn:disabled{opacity:.35;pointer-events:none}
+/* панель — сворачиваемый низ, редактор остаётся большим */
+#editPanelWrap{transition:max-height .35s cubic-bezier(.2,1,.3,1),opacity .25s;max-height:520px;overflow:hidden}
+#editPanelWrap.closed{max-height:0;opacity:0}
 .edit-panel{padding:14px;border-top:1px solid var(--line);background:rgba(10,14,19,.95)}
 .hint{font-size:12px;color:var(--dim);text-align:center;line-height:1.6;padding:4px 0 2px}
 .panel-row{display:flex;gap:8px;margin-top:12px}
 .panel-row .btn{padding:13px}
+#panelToggle{margin:0 14px calc(10px + var(--sab));width:calc(100% - 28px);padding:11px;border-radius:13px;
+  background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--dim)}
 
 .pick-row{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:.2s}
 .pick-row.sel{border-color:rgba(37,232,142,.55);background:rgba(37,232,142,.05)}
@@ -235,7 +256,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 #confirmModal .modal-foot{padding:0 20px calc(24px + var(--sab));flex-direction:column}
 #confirmModal .btn{margin-bottom:10px}
 
-#unloadModal{z-index:95}
+/* выгрузка — полностью чёрный экран */
+#unloadModal{z-index:95;background:#000}
 .u-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow-y:auto}
 .u-title{font-size:16px;font-weight:800;margin-bottom:12px}
 .u-text{font-size:13px;color:var(--dim);margin-bottom:26px;line-height:1.65}
@@ -252,14 +274,18 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
   margin-bottom:8px;font-family:'Courier New',monospace;font-size:12px;animation:rise .4s both;word-break:break-all}
 .act-row b{color:var(--dim);font-weight:600;font-family:inherit}
 
-/* фиксация трафика */
-#fixModal{z-index:97}
+/* фиксация */
+#fixModal{z-index:97;background:#000}
 .fix-code{margin:12px auto 8px;padding:20px 14px;border-radius:15px;background:rgba(51,214,255,.07);border:1.5px solid var(--acc2);
   font-family:'Courier New',monospace;font-size:26px;font-weight:800;letter-spacing:4px;color:var(--acc2);text-align:center;
-  word-break:break-all;user-select:text;-webkit-user-select:text;animation:pop .5s .1s cubic-bezier(.2,1.6,.4,1) both;
-  box-shadow:0 0 40px rgba(51,214,255,.25)}
-.fix-sum{width:100%;max-width:340px;margin:8px auto 18px;text-align:left}
-.fix-sum .kv span{font-family:'Courier New',monospace}
+  word-break:break-all;user-select:text;-webkit-user-select:text;animation:pop .5s .1s cubic-bezier(.2,1.6,.4,1) both}
+.fix-total{font-family:'Courier New',monospace;font-size:44px;font-weight:800;color:var(--red);
+  text-align:center;margin:6px 0 2px;text-shadow:0 0 30px rgba(255,77,94,.4);animation:pop .5s both}
+.fix-timer{font-family:'Courier New',monospace;font-size:52px;font-weight:800;color:var(--warn);text-align:center;
+  margin:10px 0 4px;letter-spacing:3px;animation:timerPulse 1s ease-in-out infinite;
+  text-shadow:0 0 40px rgba(255,212,77,.35)}
+@keyframes timerPulse{50%{opacity:.55;transform:scale(.97)}}
+.fix-timer small{display:block;font-size:12px;color:var(--dim);letter-spacing:1px;font-weight:600;margin-top:6px}
 
 /* памятка */
 .memo-step{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;animation:rise .45s both;animation-delay:var(--d,0s)}
@@ -274,7 +300,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 .sup-row:last-child{border:0}
 .sup-name{font-size:13px;font-weight:700}
 .sup-num{font-family:'Courier New',monospace;font-size:15px;font-weight:800;letter-spacing:1px;color:var(--acc2);
-  text-decoration:none;padding:9px 14px;border-radius:11px;background:rgba(51,214,255,.08);border:1px solid rgba(51,214,255,.3);
+  padding:9px 14px;border-radius:11px;background:rgba(51,214,255,.08);border:1px solid rgba(51,214,255,.3);
   user-select:text;-webkit-user-select:text;transition:transform .15s}
 .sup-num:active{transform:scale(.94)}
 .sup-copy{font-size:10.5px;color:var(--dim);margin-top:4px}
@@ -318,7 +344,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
 <div id="app" class="hidden">
   <header class="app">
     <div class="app-top">
-      <div class="app-title">KASTO <span>CORE</span></div>
+      <div class="app-title"><span class="red-dot" id="headerDot"></span>KASTO <span>CORE</span></div>
       <div style="display:flex;gap:6px;align-items:center">
         <div class="chip pkg-chip" id="pkgChip">📦 0</div>
         <button class="chip" id="memoBtn">📋 памятка</button>
@@ -348,12 +374,18 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
     <!-- ТРАФИК ПОДАШЕ -->
     <div class="card trafik-card" style="--d:.08s">
       <div class="trafik-head">
-        <div class="trafik-title"><span class="trafik-live"></span>TRAFIK PODASHE</div>
-        <div style="font-size:11px;color:var(--red);font-weight:700">ФИКСАЦИЯ АКТИВНА</div>
+        <div class="trafik-title"><span class="trafik-live" id="trafikDot"></span>TRAFIK PODASHE</div>
+        <button class="chip" id="memoBtn2" style="font-size:10px;padding:5px 10px">📋 памятка</button>
       </div>
-      <div class="trafik-counter"><span id="trafikVal">0.00</span> <small>NFS</small></div>
-      <div class="trafik-rate" id="trafikRate">интенсивность: 1.0 NFS/мин</div>
-      <button class="btn btn-red" id="fixBtn">⚡ FIKSATION</button>
+      <div class="trafik-counter"><span id="trafikVal">0.000</span> <small>NFT</small></div>
+      <div class="trafik-status" id="trafikStatus">подача идёт — трафик капает</div>
+      <div class="trafik-actions">
+        <button class="btn btn-red" id="fixBtn">⚡ FIKSATION</button>
+      </div>
+      <div class="trafik-history">
+        <h4>ЖУРНАЛ DROP-СЕССИЙ (нажмите — код скопируется)</h4>
+        <div id="dropHistory"></div>
+      </div>
     </div>
 
     <section class="tab-page on" id="tab-prim">
@@ -448,34 +480,37 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
     <button class="ebtn" id="zOut">－</button>
     <button class="ebtn" id="zFit">Вписать</button>
   </div>
-  <div class="edit-panel">
-    <div id="panelPan" class="hint">Двигайте пальцем · щипок двумя пальцами — зум · колесо — зум на ПК</div>
-    <div id="panelCrop" class="hidden">
-      <div class="hint">Растяните рамку за углы. Всё вне рамки будет отрезано.</div>
-      <div class="panel-row">
-        <button class="btn btn-acc" id="cropApply">✓ ОТРЕЗАТЬ</button>
-        <button class="btn btn-ghost" id="cropCancel">ОТМЕНА</button>
+  <div id="editPanelWrap">
+    <div class="edit-panel">
+      <div id="panelPan" class="hint">Двигайте пальцем · щипок двумя пальцами — зум</div>
+      <div id="panelCrop" class="hidden">
+        <div class="hint">Растяните рамку за углы. Всё вне рамки будет отрезано.</div>
+        <div class="panel-row">
+          <button class="btn btn-acc" id="cropApply">✓ ОТРЕЗАТЬ</button>
+          <button class="btn btn-ghost" id="cropCancel">ОТМЕНА</button>
+        </div>
       </div>
-    </div>
-    <div id="panelCut" class="hidden">
-      <label class="lbl">Чувствительность: <span id="tolVal" style="color:var(--acc);font-weight:700">32</span> — чем выше, тем больше цветов захватывается</label>
-      <input type="range" id="tolSlider" min="6" max="120" value="32">
-      <div class="panel-row">
-        <button class="btn btn-acc" id="cutAuto">🪄 УБРАТЬ ФОН ПО КРАЯМ</button>
+      <div id="panelCut" class="hidden">
+        <label class="lbl">Чувствительность: <span id="tolVal" style="color:var(--acc);font-weight:700">32</span></label>
+        <input type="range" id="tolSlider" min="6" max="120" value="32">
+        <div class="panel-row">
+          <button class="btn btn-acc" id="cutAuto">🪄 УБРАТЬ ФОН ПО КРАЯМ</button>
+        </div>
+        <div class="hint" style="margin-top:10px">Коснитесь фона — связная область станет прозрачной. Шахматка = прозрачность.</div>
       </div>
-      <div class="hint" style="margin-top:10px">Коснитесь фона — связная область похожего цвета станет прозрачной. Шахматка = прозрачность.</div>
+      <div id="panelBrush" class="hidden">
+        <label class="lbl">Размер кисти: <span id="brushVal" style="color:var(--acc);font-weight:700">40</span> px</label>
+        <input type="range" id="brushSlider" min="8" max="160" value="40">
+        <div id="brushHint" class="hint" style="margin-top:8px">Ведите пальцем — кисть стирает всё под собой.</div>
+      </div>
+      <label class="lbl" style="margin-top:14px">Размер файла: <span id="sizeVal" style="color:var(--acc);font-weight:700">100</span>%</label>
+      <input type="range" id="sizeSlider" min="15" max="100" value="100">
+      <label class="lbl" style="margin-top:14px">Текстовый комментарий</label>
+      <textarea id="editComment" rows="2" placeholder="Комментарий к изображению..."></textarea>
+      <button class="btn btn-acc mt" id="editSave">✓ СОХРАНИТЬ ИЗОБРАЖЕНИЕ</button>
     </div>
-    <div id="panelBrush" class="hidden">
-      <label class="lbl">Размер кисти: <span id="brushVal" style="color:var(--acc);font-weight:700">40</span> px</label>
-      <input type="range" id="brushSlider" min="8" max="160" value="40">
-      <div id="brushHint" class="hint" style="margin-top:8px">Ведите пальцем по картинке — кисть стирает всё под собой. Работает на любом фоне.</div>
-    </div>
-    <label class="lbl" style="margin-top:14px">Размер файла: <span id="sizeVal" style="color:var(--acc);font-weight:700">100</span>%</label>
-    <input type="range" id="sizeSlider" min="15" max="100" value="100">
-    <label class="lbl" style="margin-top:14px">Текстовый комментарий</label>
-    <textarea id="editComment" rows="2" placeholder="Комментарий к изображению..."></textarea>
-    <button class="btn btn-acc mt" id="editSave">✓ СОХРАНИТЬ ИЗОБРАЖЕНИЕ</button>
   </div>
+  <button id="panelToggle">⚙ ПАНЕЛЬ НАСТРОЕК — открыть/скрыть</button>
 </div>
 
 <!-- ПАКЕТ -->
@@ -523,7 +558,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
   </div>
 </div>
 
-<!-- ВЫГРУЗКА -->
+<!-- ВЫГРУЗКА (чёрный экран) -->
 <div class="modal" id="unloadModal">
   <div class="u-body">
     <div id="uProgress">
@@ -547,18 +582,32 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px}
   </div>
 </div>
 
-<!-- ФИКСАЦИЯ ТРАФИКА -->
+<!-- ФИКСАЦИЯ: подтверждение -->
+<div class="modal" id="fixAskModal">
+  <div class="u-body">
+    <div class="big-check" style="border-color:var(--red);background:rgba(255,77,94,.1);color:var(--red);box-shadow:0 0 60px rgba(255,77,94,.3)">⚡</div>
+    <div class="u-title" style="margin-top:20px">Зафиксировать трафик?</div>
+    <div class="fix-total" id="fixAskTotal">0.000 NFT</div>
+    <div class="u-text" id="fixAskSub">Общая сумма накопленного трафика за сессию</div>
+    <div style="display:flex;gap:8px;flex-direction:column;width:100%;max-width:320px">
+      <button class="btn btn-red" id="fixConfirm">✓ ПОДТВЕРДИТЬ ФИКСАЦИЮ</button>
+      <button class="btn btn-ghost" id="fixCancel">ОТМЕНА</button>
+    </div>
+  </div>
+</div>
+
+<!-- ФИКСАЦИЯ: дроп + таймер -->
 <div class="modal" id="fixModal">
   <div class="u-body">
     <div class="big-check" style="border-color:var(--acc2);background:rgba(51,214,255,.1);color:var(--acc2);box-shadow:0 0 60px rgba(51,214,255,.3)">⚡</div>
     <div class="u-title" style="margin-top:20px;color:var(--acc2)">Трафик зафиксирован</div>
-    <div class="u-text">DROPS CODE операции фиксации:</div>
+    <div class="fix-total" id="fixTotalNft" style="font-size:34px">0.000 NFT</div>
+    <div class="u-text">DROP-CODE сессии:</div>
     <div class="fix-code" id="fixCode"></div>
-    <div class="fix-sum" id="fixSum"></div>
-    <div class="act-warn" style="color:var(--acc2)">⚠ СОХРАНИТЕ DROPS CODE — ПОСЛЕ ЗАКРЫТИЯ ОН БОЛЬШЕ НЕ ПОЯВИТСЯ</div>
+    <div class="fix-timer" id="fixTimer">05:00<small>У вас 5 минут — скопируйте DROP-CODE и покиньте сервис. После таймера подача запустится заново.</small></div>
     <div style="display:flex;gap:8px;flex-direction:column;width:100%;max-width:320px">
-      <button class="btn btn-acc" id="copyFix">📋 СКОПИРОВАТЬ DROPS CODE</button>
-      <button class="btn btn-ghost" id="closeFix">НАЧАТЬ НОВЫЙ ОТСЧЁТ</button>
+      <button class="btn btn-acc" id="copyFix">📋 СКОПИРОВАТЬ DROP-CODE</button>
+      <button class="btn btn-ghost" id="closeFix">ГОТОВО — ЗАКРЫТЬ</button>
     </div>
   </div>
 </div>
@@ -621,8 +670,9 @@ window.addEventListener('unhandledrejection',function(e){
 });
 
 function $(id){ return document.getElementById(id); }
-var CODE='391200', LS='kasto_v6', AUTH='kasto_auth_v6';
+var CODE='391200', LS='kasto_v7', AUTH='kasto_auth_v7';
 var images=[], packages=[], storageWarned=false, currentPkgId=null, confirmResolve=null;
+var drops=[]; /* журнал дроп-сессий */
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function esc(s){ return (s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
@@ -635,7 +685,7 @@ function lockScroll(on){ document.body.classList.toggle('locked',!!on); }
 
 /* ---------- ХРАНИЛИЩЕ ---------- */
 function save(){
-  try{ localStorage.setItem(LS,JSON.stringify({images:images,packages:packages})); }
+  try{ localStorage.setItem(LS,JSON.stringify({images:images,packages:packages,drops:drops})); }
   catch(e){
     if(!storageWarned){ storageWarned=true; toast('Хранилище заполнено — данные живут до перезагрузки','err'); }
   }
@@ -643,60 +693,107 @@ function save(){
 function load(){
   try{
     var d=JSON.parse(localStorage.getItem(LS)||'null');
-    if(d&&d.images){ images=d.images; packages=d.packages||[]; }
+    if(d&&d.images){ images=d.images; packages=d.packages||[]; drops=d.drops||[]; }
   }catch(e){}
 }
 
-/* ---------- ТРАФИК ПОДАШЕ ---------- */
-var trafik={ total:0, last:0, running:false, boost:0, sessionStart:0 };
+/* ---------- ТРАФИК ПОДАШЕ: нестабильная подача ---------- */
+var trafik={ total:0, rate:0.55, last:0, running:false, boost:0 };
+function newRate(){ /* случайная интенсивность 0.1–1.0 NFT в минуту */
+  trafik.rate=0.1+Math.random()*0.9;
+}
 function trafikStart(){
   if(trafik.running) return;
   trafik.running=true;
   trafik.last=performance.now();
-  if(!trafik.sessionStart) trafik.sessionStart=Date.now();
+  newRate();
+  $('trafikDot').style.display='';
+  $('trafikStatus').textContent='подача идёт — трафик капает';
   requestAnimationFrame(trafikTick);
+}
+function trafikStop(label){
+  trafik.running=false;
+  $('trafikDot').style.display='none';
+  $('trafikStatus').textContent=label||'подача остановлена';
 }
 function trafikTick(now){
   if(!trafik.running) return;
   var dt=Math.min(0.5,(now-trafik.last)/1000); trafik.last=now;
-  trafik.total+=(1/60+trafik.boost)*dt;
-  $('trafikVal').textContent=trafik.total.toFixed(2);
-  var r=$('trafikRate');
-  if(trafik.boost>0){
-    r.textContent='интенсивность: '+Math.round(trafik.boost*60)+' NFS/мин — идёт выгрузка';
-    r.classList.add('boost');
-  }else{
-    r.textContent='интенсивность: 1.0 NFS/мин';
-    r.classList.remove('boost');
+  /* скорость блуждает: раз в 1.5–4с меняем темп внутри коридора 0.1–1.0 NFT/мин */
+  if(!trafik._nextChange||now>trafik._nextChange){
+    newRate();
+    trafik._nextChange=now+1500+Math.random()*2500;
   }
+  var perSec=trafik.rate/60;
+  trafik.total+=(perSec+trafik.boost)*dt;
+  $('trafikVal').textContent=trafik.total.toFixed(3);
   requestAnimationFrame(trafikTick);
 }
-$('fixBtn').addEventListener('click',function(){
-  ask('Зафиксировать трафик?','Счётчик остановится, будет сформирован DROPS CODE и итог сессии. Отсчёт начнётся заново.','w').then(function(ok){
-    if(!ok) return;
-    trafik.running=false;
-    var duration=Math.round((Date.now()-trafik.sessionStart)/1000);
-    var mins=Math.floor(duration/60), secs=duration%60;
-    var code='';
-    for(var i=0;i<10;i++) code+=Math.floor(Math.random()*10);
-    $('fixCode').textContent=code;
-    $('fixSum').innerHTML=
-      '<div class="kv"><b>Зафиксировано</b><span>'+trafik.total.toFixed(2)+' NFS</span></div>'+
-      '<div class="kv"><b>Время сессии</b><span>'+(mins>0?mins+' мин ':'')+secs+' с</span></div>'+
-      '<div class="kv"><b>Дата фиксации</b><span>'+new Date().toLocaleString('ru-RU')+'</span></div>';
-    trafik.total=0; trafik.sessionStart=0;
-    $('trafikVal').textContent='0.00';
-    lockScroll(true);
-    $('fixModal').classList.add('on');
-    buzz([50,60,50]);
+
+/* журнал дропов */
+function renderDrops(){
+  var h=$('dropHistory'); h.innerHTML='';
+  if(!drops.length){ h.innerHTML='<div style="font-size:11.5px;color:var(--dim);padding:4px 0">Пока нет зафиксированных сессий</div>'; return; }
+  drops.forEach(function(d){
+    var row=document.createElement('div'); row.className='drop-item';
+    row.innerHTML='<b>'+esc(d.code)+'</b><span>'+d.nft.toFixed(3)+' NFT · '+esc(d.date)+'</span>';
+    row.addEventListener('click',function(){ copyText(d.code); buzz(25); toast('DROP-CODE скопирован','ok'); });
+    h.appendChild(row);
   });
+}
+
+/* ---------- ФИКСАЦИЯ ---------- */
+$('fixBtn').addEventListener('click',function(){
+  if(!trafik.running){ toast('Подача остановлена — дождитесь запуска','err'); return; }
+  $('fixAskTotal').textContent=trafik.total.toFixed(3)+' NFT';
+  lockScroll(true);
+  $('fixAskModal').classList.add('on');
+  buzz(40);
 });
+$('fixCancel').addEventListener('click',function(){ $('fixAskModal').classList.remove('on'); lockScroll(false); });
+$('fixConfirm').addEventListener('click',function(){
+  $('fixAskModal').classList.remove('on');
+  var nft=trafik.total;
+  trafikStop();
+  var code='';
+  for(var i=0;i<10;i++) code+=Math.floor(Math.random()*10);
+  var rec={code:code,nft:nft,date:new Date().toLocaleString('ru-RU')};
+  drops.unshift(rec); if(drops.length>12) drops.pop();
+  save(); renderDrops();
+  $('fixTotalNft').textContent=nft.toFixed(3)+' NFT';
+  $('fixCode').textContent=code;
+  $('fixModal').classList.add('on');
+  buzz([50,60,50]);
+  startFixTimer();
+});
+var fixTimerId=null;
+function startFixTimer(){
+  var left=300; /* 5 минут */
+  var el=$('fixTimer');
+  function render(){
+    var m=Math.floor(left/60), s=left%60;
+    el.firstChild.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  }
+  render();
+  fixTimerId=setInterval(function(){
+    left--;
+    if(left<=0){
+      clearInterval(fixTimerId); fixTimerId=null;
+      $('fixModal').classList.remove('on'); lockScroll(false);
+      trafikStart();
+      toast('Время истекло — подача трафика запущена заново','ok');
+      return;
+    }
+    render();
+  },1000);
+}
 $('copyFix').addEventListener('click',function(){
-  copyText($('fixCode').textContent); buzz(30); toast('DROPS CODE скопирован','ok');
+  copyText($('fixCode').textContent); buzz(30); toast('DROP-CODE скопирован','ok');
 });
 $('closeFix').addEventListener('click',function(){
+  if(fixTimerId){ clearInterval(fixTimerId); fixTimerId=null; }
   $('fixModal').classList.remove('on'); lockScroll(false);
-  trafikStart(); toast('Новый отсчёт трафика запущен','ok');
+  trafikStart(); toast('Подача трафика запущена заново','ok');
 });
 
 /* ---------- ВХОД ---------- */
@@ -739,9 +836,12 @@ $('exitBtn').addEventListener('click',function(){
 });
 
 /* ---------- ПАМЯТКА ---------- */
-$('memoBtn').addEventListener('click',function(){ lockScroll(true); $('memoModal').classList.add('on'); });
-$('memoClose').addEventListener('click',function(){ $('memoModal').classList.remove('on'); lockScroll(false); });
-$('memoOk').addEventListener('click',function(){ $('memoModal').classList.remove('on'); lockScroll(false); buzz(20); });
+function openMemo(){ lockScroll(true); $('memoModal').classList.add('on'); }
+function closeMemo(){ $('memoModal').classList.remove('on'); lockScroll(false); }
+$('memoBtn').addEventListener('click',openMemo);
+$('memoBtn2').addEventListener('click',openMemo);
+$('memoClose').addEventListener('click',closeMemo);
+$('memoOk').addEventListener('click',function(){ closeMemo(); buzz(20); });
 
 /* ---------- ВКЛАДКИ ---------- */
 document.querySelectorAll('.tabbar button').forEach(function(b){
@@ -833,11 +933,20 @@ function renderGallery(){
   });
 }
 
-/* ---------- РЕДАКТОР ---------- */
+/* ---------- РЕДАКТОР (на весь экран) ---------- */
 var vp=$('editorViewport'), canvas=$('editCanvas');
 var ctx=canvas.getContext('2d',{willReadFrequently:true});
 var cropBox=$('cropBox'), brushCur=$('brushCursor');
 var ed={ id:null, tool:'pan', scale:1, panX:0, panY:0, hist:[], tol:32, changed:false, orig:null, brush:40 };
+
+$('panelToggle').addEventListener('click',function(){
+  var w=$('editPanelWrap');
+  w.classList.toggle('closed');
+  $('panelToggle').textContent=w.classList.contains('closed')
+    ?'⚙ ПАНЕЛЬ НАСТРОЕК — открыть/скрыть':'✕ СКРЫТЬ ПАНЕЛЬ — больше места для картинки';
+  /* после анимации пересчитываем вид */
+  setTimeout(function(){ fitView(); },370);
+});
 
 function openEditor(id){
   var im=null;
@@ -849,6 +958,8 @@ function openEditor(id){
   $('sizeSlider').value=100; $('sizeVal').textContent='100';
   $('tolSlider').value=ed.tol; $('tolVal').textContent=ed.tol;
   $('brushSlider').value=ed.brush; $('brushVal').textContent=ed.brush;
+  $('editPanelWrap').classList.remove('closed');
+  $('panelToggle').textContent='✕ СКРЫТЬ ПАНЕЛЬ — больше места для картинки';
   setTool('pan'); updateUndoBtn();
   lockScroll(true);
   $('editorModal').classList.add('on');
@@ -858,7 +969,7 @@ function openEditor(id){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(img,0,0);
     ed.orig=makeOrig();
-    fitView();
+    setTimeout(fitView,50);
     ed.hist.push(snap());
   };
   img.src=im.src;
@@ -881,7 +992,7 @@ $('editUndo').addEventListener('click',function(){
 
 function fitView(){
   var W=vp.clientWidth,H=vp.clientHeight;
-  ed.scale=Math.min(W/canvas.width,H/canvas.height)*0.96;
+  ed.scale=Math.min(W/canvas.width,H/canvas.height)*0.97;
   ed.panX=(W-canvas.width*ed.scale)/2;
   ed.panY=(H-canvas.height*ed.scale)/2;
   applyT();
@@ -1187,7 +1298,7 @@ function openPkgModal(pkg){
   $('pkgNameInput').value=pkg?pkg.name:'';
   var list=$('pickList'); list.innerHTML='';
   if(!images.length) list.innerHTML='<div class="empty">Нет изображений — сначала загрузите файлы.</div>';
-  images.forEach(function(im,i){
+  images.forEach(function(im){
     var inPkg=pkg?pkg.items.some(function(it){return it.imgId===im.id;}):false;
     var note=pkg?((pkg.items.find(function(it){return it.imgId===im.id;})||{}).note||''):'';
     var row=document.createElement('div'); row.className='pick-row'+(inPkg?' sel':'');
@@ -1301,11 +1412,11 @@ $('cNo').addEventListener('click',function(){
   var r=confirmResolve; confirmResolve=null; if(r) r(false);
 });
 
-/* ---------- ВЫГРУЗКА: единый акт ---------- */
-function genActCode(){
+/* ---------- ВЫГРУЗКА: единый акт, в конце — цифра кол-ва пакетов ---------- */
+function genActCode(count){
   var ch='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
   function g(n){ var s=''; for(var i=0;i<n;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
-  return 'KST-'+g(4)+'-'+g(4)+'-'+g(4);
+  return 'KST-'+g(4)+'-'+g(4)+'-'+g(4)+'-'+count; /* цифра в конце = число пакетов, незаметно */
 }
 function copyText(t){
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1327,10 +1438,8 @@ async function runUnload(list,isAll){
   $('uProgress').querySelector('.u-title').textContent = isAll?'Выгрузка всех пакетов...':'Выгрузка пакета...';
   var filesTotal=list.reduce(function(s,p){return s+p.items.length;},0);
   var stages=['Подготовка IZO-файлов','Компрессия пакетных данных','Передача в глобальную базу KASTO','Фиксация единого акта операции'];
-  /* дольше и ощутимее: база 5с + 0.4с на файл */
   var DUR=5000+filesTotal*400;
   var t0=performance.now(), si=-1;
-  /* трафик ускоряется во время выгрузки */
   trafik.boost=12+Math.min(28,list.length*2+filesTotal*0.3);
   await new Promise(function(res){
     (function tick(){
@@ -1343,7 +1452,7 @@ async function runUnload(list,isAll){
   });
   trafik.boost=0;
   $('uProgress').classList.add('hidden'); $('uDone').classList.remove('hidden');
-  var single=genActCode();
+  var single=genActCode(list.length);
   $('actCode').textContent=single;
   var al=$('actList'); al.innerHTML='';
   list.forEach(function(p,i){
@@ -1353,7 +1462,6 @@ async function runUnload(list,isAll){
   });
   buzz([60,80,60]);
   list.forEach(function(p){ p._unloading=true; });
-  $('actCode').dataset.single=single;
 }
 $('copyAct').addEventListener('click',function(){
   copyText($('actCode').textContent); buzz(30); toast('Код скопирован','ok');
@@ -1386,7 +1494,7 @@ function renderSupport(){
   SUPPORT.forEach(function(s){
     var d=document.createElement('div'); d.className='sup-row';
     d.innerHTML='<div><div class="sup-name">'+esc(s[0])+'</div><div class="sup-copy">нажмите — номер скопируется</div></div>'+
-      '<button class="sup-num" type="button" data-num="'+s[1]+'">'+s[1]+'</button>';
+      '<button class="sup-num" type="button">'+s[1]+'</button>';
     d.querySelector('.sup-num').addEventListener('click',function(){
       copyText(s[1]); buzz(25); toast('Номер '+s[1]+' скопирован','ok');
     });
@@ -1397,7 +1505,7 @@ function renderSupport(){
 /* ---------- СТАРТ ---------- */
 (function init(){
   try{
-    load(); renderGallery(); renderPackages(); updatePkgChip(); renderSupport();
+    load(); renderGallery(); renderPackages(); updatePkgChip(); renderSupport(); renderDrops();
     var authed=false;
     try{ authed=localStorage.getItem(AUTH)==='1'; }catch(e){}
     if(authed) startLoader(true);
